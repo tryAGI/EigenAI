@@ -49,6 +49,22 @@ namespace EigenAI
         /// Generates images from text prompts with JSON requests, or edits images with multipart form uploads depending on the selected model.
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::EigenAI.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> GenerateImageAsBytesWriteToAsync(
+
+            global::EigenAI.ImageGenerationRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::EigenAI.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Generate or edit an image.<br/>
+        /// Generates images from text prompts with JSON requests, or edits images with multipart form uploads depending on the selected model.
+        /// </summary>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::EigenAI.ApiException"></exception>
